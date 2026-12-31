@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pathway xmlns="http://pathvisio.org/GPML/2013a" Name="Cellular component shapes">
+  <Graphics BoardWidth="300.0" BoardHeight="100.0" />
+  <Shape GraphId="a1">
+    <Attribute Key="org.pathvisio.CellularComponentProperty" Value="Cell" />
+    <Graphics CenterX="50.0" CenterY="50.0" Width="80.0" Height="40.0" ShapeType="Oval" Rotation="0.0" />
+  </Shape>
+  <Shape GraphId="a2">
+    <Attribute Key="org.pathvisio.CellularComponentProperty" Value="Cell" />
+    <Graphics CenterX="200.0" CenterY="50.0" Width="80.0" Height="40.0" ShapeType="RoundedRectangle" Rotation="0.0" />
+  </Shape>
+  <InfoBox CenterX="0.0" CenterY="0.0" />
+</Pathway>

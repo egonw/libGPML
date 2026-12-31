@@ -8,6 +8,7 @@ import java.io.File;
 import org.bridgedb.Xref;
 import org.jdom2.Element;
 import org.junit.jupiter.api.Test;
+import org.pathvisio.libgpml.model.type.ShapeType;
 
 /**
  * Tests for GPML2013aReader class.
@@ -49,6 +50,24 @@ class TestGPML2013aReader {
 		Xref noDatabase = model.getInteractions().get(0).getXref();
 		assertEquals("1", noDatabase.getId());
 		assertNull(noDatabase.getDataSource());
+	}
+
+	/**
+	 * A cellular component only replaces the shape type if that is the usual one.
+	 */
+	@Test
+	void readCellularComponentShapes() throws Exception {
+		File file = new File(getClass().getResource("/cellular-component-shapes-v2013a.gpml").toURI());
+		PathwayModel model = new PathwayModel();
+		model.readFromXml(file, true);
+
+		Shape oval = model.getShapes().get(0);
+		assertEquals(ShapeType.OVAL, oval.getShapeType());
+		assertEquals("Cell", oval.getDynamicProperty(GPML2013aFormatAbstract.CELL_CMPNT_KEY));
+
+		Shape roundedRectangle = model.getShapes().get(1);
+		assertEquals(ShapeType.CELL, roundedRectangle.getShapeType());
+		assertNull(roundedRectangle.getDynamicProperty(GPML2013aFormatAbstract.CELL_CMPNT_KEY));
 	}
 
 }

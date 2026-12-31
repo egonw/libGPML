@@ -537,10 +537,15 @@ public class GPML2013aReader extends GPML2013aFormatAbstract implements GPMLForm
 				}
 				if (key.equals(CELL_CMPNT_KEY)) {
 					// NB: do not set ShapeType if "None"
-					if (!Utils.stringEquals(value, "None")) {
-						((ShapedElement) pathwayElement).setShapeType(ShapeType.register(toCamelCase(value), null));
+					if (Utils.stringEquals(value, "None")) continue;
+					ShapedElement shapedElement = (ShapedElement) pathwayElement;
+					ShapeType component = ShapeType.register(toCamelCase(value), null);
+					// only replace the shape type if the writer can restore it
+					if (shapedElement.getShapeType() == CELL_CMPNT_MAP.get(component)) {
+						shapedElement.setShapeType(component);
+						continue;
 					}
-					continue;
+					// otherwise, keep the shape type, and the component as dynamic property
 				}
 			}
 			// if instance of line pathway element
