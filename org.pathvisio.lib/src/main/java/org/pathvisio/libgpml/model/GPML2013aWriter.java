@@ -238,6 +238,12 @@ public class GPML2013aWriter extends GPML2013aFormatAbstract implements GPMLForm
 				setAttr(base + ".Xref", "Database", xrf, dataSourceStr);
 				setAttr(base + ".Xref", "ID", xrf, identifier == null ? "" : identifier);
 				e.addContent(xrf);
+			} else if (required) {
+				// no data source, but the Xref is required
+				Element xrf = new Element("Xref", e.getNamespace());
+				xrf.setAttribute("Database", "");
+				xrf.setAttribute("ID", identifier == null ? "" : identifier);
+				e.addContent(xrf);
 			}
 		}
 	}

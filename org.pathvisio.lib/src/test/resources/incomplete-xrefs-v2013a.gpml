@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pathway xmlns="http://pathvisio.org/GPML/2013a" Name="Incomplete Xrefs">
+  <Graphics BoardWidth="300.0" BoardHeight="100.0" />
+  <DataNode TextLabel="Database only" GraphId="a1" Type="GeneProduct">
+    <Graphics CenterX="50.0" CenterY="50.0" Width="80.0" Height="20.0" />
+    <Xref Database="Ensembl" ID="" />
+  </DataNode>
+  <Interaction GraphId="b1">
+    <Graphics LineThickness="1.0">
+      <Point X="100.0" Y="50.0" />
+      <Point X="200.0" Y="50.0" />
+    </Graphics>
+    <Xref Database="" ID="1" />
+  </Interaction>
+  <InfoBox CenterX="0.0" CenterY="0.0" />
+</Pathway>

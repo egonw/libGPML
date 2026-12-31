@@ -1136,7 +1136,9 @@ public class GPML2013aReader extends GPML2013aFormatAbstract implements GPMLForm
 
 	/**
 	 * Reads xref {@link Xref} information from element. In GPML2013a, Xref is
-	 * required for DataNodes, Interactions, and optional for States.
+	 * required for DataNodes, Interactions, and optional for States. If only the
+	 * ID or only the Database is given, the other is kept empty. If both are empty,
+	 * null is returned.
 	 *
 	 * @param e the element.
 	 * @throws ConverterException
@@ -1147,6 +1149,13 @@ public class GPML2013aReader extends GPML2013aFormatAbstract implements GPMLForm
 			String base = e.getName();
 			String identifier = getAttr(base + ".Xref", "ID", xref);
 			String dataSource = getAttr(base + ".Xref", "Database", xref);
+			boolean hasIdentifier = identifier != null && !identifier.equals("");
+			boolean hasDataSource = dataSource != null && !dataSource.equals("");
+			if (hasIdentifier != hasDataSource) {
+				// incomplete, but keep the information that is given
+				return new Xref(hasIdentifier ? identifier : "",
+						hasDataSource ? XrefUtils.getXrefDataSource(dataSource) : null);
+			}
 			return XrefUtils.createXref(identifier, dataSource);
 		}
 		return null;
