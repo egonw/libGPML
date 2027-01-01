@@ -5,6 +5,10 @@
     <Graphics CenterX="50.0" CenterY="50.0" Width="80.0" Height="20.0" />
     <Xref Database="Ensembl" ID="" />
   </DataNode>
+  <State GraphRef="a1" TextLabel="ID only" GraphId="c1">
+    <Graphics RelX="1.0" RelY="1.0" Width="15.0" Height="15.0" ShapeType="Oval" />
+    <Xref Database="" ID="1" />
+  </State>
   <Interaction GraphId="b1">
     <Graphics LineThickness="1.0">
       <Point X="100.0" Y="50.0" />
