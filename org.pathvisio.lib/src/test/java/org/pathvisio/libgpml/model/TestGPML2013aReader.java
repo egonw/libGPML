@@ -1,14 +1,18 @@
 package org.pathvisio.libgpml.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.File;
+import java.util.List;
 
 import org.bridgedb.Xref;
 import org.jdom2.Element;
 import org.junit.jupiter.api.Test;
+import org.pathvisio.libgpml.model.DataNode.State;
 import org.pathvisio.libgpml.model.type.ShapeType;
+import org.pathvisio.libgpml.util.XrefUtils;
 
 /**
  * Tests for GPML2013aReader class.
@@ -50,6 +54,28 @@ class TestGPML2013aReader {
 		Xref noDatabase = model.getInteractions().get(0).getXref();
 		assertEquals("1", noDatabase.getId());
 		assertNull(noDatabase.getDataSource());
+	}
+
+	/**
+	 * The sitegrpid from the comment of a state is kept as Xref if the Xref element is empty,
+	 * but an Xref element with content has priority.
+	 */
+	@Test
+	void readStateXrefs() throws Exception {
+		File file = new File(getClass().getResource("/state-xrefs-v2013a.gpml").toURI());
+		PathwayModel model = new PathwayModel();
+		model.readFromXml(file, true);
+		List<State> states = model.getDataNodes().get(0).getStates();
+
+		Xref fromComment = states.get(0).getXref();
+		assertNotNull(fromComment);
+		assertEquals("447748", fromComment.getId());
+		assertEquals(GPML2013aFormatAbstract.SITEGRPID_DB,
+				XrefUtils.getXrefDataSourceStr(fromComment.getDataSource()));
+
+		Xref fromElement = states.get(1).getXref();
+		assertEquals("ENSG00000132155", fromElement.getId());
+		assertEquals("Ensembl", fromElement.getDataSource().getFullName());
 	}
 
 	/**

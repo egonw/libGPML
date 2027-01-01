@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pathway xmlns="http://pathvisio.org/GPML/2013a" Name="State Xrefs">
+  <Graphics BoardWidth="300.0" BoardHeight="100.0" />
+  <DataNode TextLabel="RAF1" GraphId="a1" Type="Protein">
+    <Graphics CenterX="50.0" CenterY="50.0" Width="80.0" Height="20.0" />
+    <Xref Database="Ensembl" ID="ENSG00000132155" />
+  </DataNode>
+  <State GraphRef="a1" TextLabel="P" GraphId="b1">
+    <Comment>parentid=P04049; sitegrpid=447748; ptm=p</Comment>
+    <Graphics RelX="1.0" RelY="-1.0" Width="15.0" Height="15.0" ShapeType="Oval" />
+    <Xref Database="" ID="" />
+  </State>
+  <State GraphRef="a1" TextLabel="P" GraphId="b2">
+    <Comment>parentid=P04049; sitegrpid=447742; ptm=p</Comment>
+    <Graphics RelX="1.0" RelY="1.0" Width="15.0" Height="15.0" ShapeType="Oval" />
+    <Xref Database="Ensembl" ID="ENSG00000132155" />
+  </State>
+  <InfoBox CenterX="0.0" CenterY="0.0" />
+</Pathway>
