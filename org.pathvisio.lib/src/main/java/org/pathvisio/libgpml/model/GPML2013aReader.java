@@ -598,7 +598,8 @@ public class GPML2013aReader extends GPML2013aFormatAbstract implements GPMLForm
 			String elementId = null;
 			String groupId = getAttr("Group", "GroupId", grp);
 			String graphId = getAttr("Group", "GraphId", grp);
-			if (elementIdSet.contains(groupId)) {
+			// the GroupId is also unique if only the GraphId of the group itself is the same
+			if (elementIdSet.contains(groupId) && !groupId.equals(graphId)) {
 				String newId = PathwayModel.getUniqueId(elementIdSet);
 				Logger.log.trace("GroupId " + elementId + " is not unique, new id is: " + newId);
 				elementId = newId;

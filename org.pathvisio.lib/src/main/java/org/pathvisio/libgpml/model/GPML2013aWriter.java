@@ -429,7 +429,7 @@ public class GPML2013aWriter extends GPML2013aFormatAbstract implements GPMLForm
 		}
 		// if sitegrpid from xref, also add to comment
 		if (state.getXref() != null) {
-			if (XrefUtils.getXrefDataSourceStr(state.getXref().getDataSource()).equalsIgnoreCase(SITEGRPID_DB)) {
+			if (SITEGRPID_DB.equalsIgnoreCase(XrefUtils.getXrefDataSourceStr(state.getXref().getDataSource()))) {
 				String type = SITEGRPID;
 				String value = state.getXref().getId();
 				annotationsMap.put(type, value);

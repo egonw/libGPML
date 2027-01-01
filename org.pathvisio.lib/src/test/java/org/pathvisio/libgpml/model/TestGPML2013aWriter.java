@@ -40,6 +40,7 @@ class TestGPML2013aWriter {
 
 		Element pathway = new SAXBuilder().build(written).getRootElement();
 		assertXref("Ensembl", "", pathway.getChild("DataNode", pathway.getNamespace()));
+		assertXref("", "1", pathway.getChild("State", pathway.getNamespace()));
 		assertXref("", "1", pathway.getChild("Interaction", pathway.getNamespace()));
 	}
 
